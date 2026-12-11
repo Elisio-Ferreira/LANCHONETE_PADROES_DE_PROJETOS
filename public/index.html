@@ -18,12 +18,12 @@
 
     <nav class="menu-lateral" aria-label="Menu lateral">
       <span class="menu-label">MENU</span>
-      <a class="menu-item ativo" href="#cardapio">
+      <button class="menu-item ativo" type="button" data-view="cardapio-view">
         <span class="menu-icon">⌂</span><span>Cardápio</span>
-      </a>
-      <a class="menu-item" href="#historico">
+      </button>
+      <button class="menu-item" type="button" data-view="pedidos-view">
         <span class="menu-icon">≡</span><span>Pedidos</span>
-      </a>
+      </button>
     </nav>
 
     <div class="sidebar-footer">
@@ -43,6 +43,7 @@
       </div>
     </header>
 
+    <section id="cardapio-view" class="view ativa">
     <section class="hero">
       <div>
         <span class="eyebrow">ESPECIAL DA CASA</span>
@@ -100,11 +101,18 @@
       </form>
     </aside>
     </div>
+    </section>
 
-  <section id="historico" class="historico" aria-labelledby="t-hist">
-    <h2 id="t-hist">Pedidos registrados</h2>
-    <div id="pedidos"></div>
-  </section>
+    <section id="pedidos-view" class="view pedidos-pagina" aria-labelledby="t-hist">
+      <header class="pagina-cabecalho">
+        <div>
+          <span>HISTÓRICO</span>
+          <h1 id="t-hist">Meus pedidos</h1>
+        </div>
+        <button id="atualizar-pedidos" type="button" class="btn-atualizar">Atualizar</button>
+      </header>
+      <div id="pedidos" class="pedidos-grid"></div>
+    </section>
 
   <dialog id="dlg">
     <form method="dialog" id="dlg-form">

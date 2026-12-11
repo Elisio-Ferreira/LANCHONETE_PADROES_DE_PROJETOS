@@ -111,15 +111,24 @@ async function carregarPedidos() {
     const pedidos = await api('/api/pedidos');
     if (pedidos.length === 0) { alvo.innerHTML = '<p class="vazio">Nenhum pedido registrado ainda.</p>'; return; }
     alvo.innerHTML = pedidos.map((p) => `
-      <details class="pedido">
-        <summary><b>#${p.id} — ${esc(p.cliente)}</b>
-          <span>${new Date(p.criadoEm).toLocaleString('pt-BR')}</span>
-          <span class="tot">${brl(p.total)}</span></summary>
-        <div class="corpo">
-          <ul>${p.itens.map((i) => `<li>${esc(i.descricao)} — ${brl(i.preco)}</li>`).join('')}</ul>
-          Pagamento: ${esc(p.formaPagamento)} · ${p.modalidade === 'entrega' ? `Entrega em ${esc(p.endereco)} (taxa ${brl(p.taxaEntrega)})` : 'Retirada'}
+      <article class="pedido-card">
+        <div class="pedido-card-topo">
+          <div class="pedido-cliente"><small>PEDIDO #${p.id}</small><strong>${esc(p.cliente)}</strong></div>
+          <span class="pedido-status">Registrado</span>
         </div>
-      </details>`).join('');
+        <div class="pedido-meta">
+          <span>${new Date(p.criadoEm).toLocaleString('pt-BR')}</span>
+          <span>${esc(p.formaPagamento)}</span>
+        </div>
+        <ul class="pedido-itens">${p.itens.map((i) => `
+          <li><span>${esc(i.descricao)}</span><span>${brl(i.preco)}</span></li>`).join('')}</ul>
+        <div class="pedido-card-rodape">
+          <div class="pedido-entrega">${p.modalidade === 'entrega'
+            ? `Entrega · ${esc(p.endereco)} · taxa ${brl(p.taxaEntrega)}`
+            : 'Retirada no balcão'}</div>
+          <div class="pedido-total"><small>Total</small><strong>${brl(p.total)}</strong></div>
+        </div>
+      </article>`).join('');
   } catch (e) {
     alvo.innerHTML = `<p class="mensagem">${esc(e.message)}</p>`;
   }
@@ -127,6 +136,17 @@ async function carregarPedidos() {
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Eventos ---------- */
+$('.menu-lateral').addEventListener('click', (e) => {
+  const botao = e.target.closest('[data-view]');
+  if (!botao) return;
+  document.querySelectorAll('.menu-item').forEach((item) => item.classList.remove('ativo'));
+  document.querySelectorAll('.view').forEach((view) => view.classList.remove('ativa'));
+  botao.classList.add('ativo');
+  document.getElementById(botao.dataset.view).classList.add('ativa');
+  if (botao.dataset.view === 'pedidos-view') carregarPedidos();
+});
+$('#atualizar-pedidos').addEventListener('click', carregarPedidos);
+
 $('#cardapio').addEventListener('click', (e) => {
   const b = e.target.closest('[data-chave]');
   if (b) abrirDialogo(b.dataset.chave);
