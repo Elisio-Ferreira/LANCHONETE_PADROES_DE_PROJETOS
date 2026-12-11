@@ -21,8 +21,9 @@ function mostrarMensagem(texto, ok = false) {
 
 /* ---------- Cardápio ---------- */
 function desenharCardapio() {
-  $('#cardapio').innerHTML = estado.cardapio.lanches.map((l) => `
-    <li><button type="button" class="prato" data-chave="${l.chave}">
+  $('#contador').textContent = `${estado.cardapio.lanches.length} opções`;
+  $('#cardapio').innerHTML = estado.cardapio.lanches.map((l, index) => `
+    <li><button type="button" class="prato" data-chave="${l.chave}" style="--ordem:${index}">
       <span class="linha"><span class="nome">${l.nome}</span><span class="pontos"></span><span class="preco">${brl(l.preco)}</span></span>
       <span class="detalhe">${l.detalhe}</span>
     </button></li>`).join('');
@@ -62,6 +63,7 @@ function payload() {
 async function atualizarComanda() {
   const vazio = estado.itens.length === 0;
   $('#vazio').hidden = !vazio;
+  $('#qtd-itens').textContent = `${estado.itens.length} ${estado.itens.length === 1 ? 'item' : 'itens'}`;
   $('#finalizar').disabled = vazio;
 
   if (vazio) {

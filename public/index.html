@@ -11,19 +11,48 @@
 </head>
 <body>
   <header class="topo">
-    <h1>Lanchonete</h1>
-    <p>Escolha o lanche, turbine com adicionais e feche a comanda.</p>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="marca" href="#" aria-label="Página inicial">
+        <span class="marca-simbolo">G</span>
+        <span>GOURMET<span>BURGERS</span></span>
+      </a>
+      <a class="nav-link" href="#historico">Meus pedidos</a>
+      <span class="status"><i></i> Aberto agora</span>
+    </nav>
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Sabor artesanal • feito na hora</span>
+        <h1>Seu lanche,<br><em>do seu jeito.</em></h1>
+        <p>Escolha seu favorito, personalize cada detalhe e receba em casa ou retire no balcão.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <span>100%</span>
+        <strong>ARTESANAL</strong>
+      </div>
+    </div>
   </header>
 
   <main class="layout">
-    <section aria-labelledby="t-cardapio">
-      <h2 id="t-cardapio">Cardápio</h2>
+    <section class="menu" aria-labelledby="t-cardapio">
+      <div class="secao-titulo">
+        <div>
+          <span>MENU PRINCIPAL</span>
+          <h2 id="t-cardapio">Escolha seu lanche</h2>
+        </div>
+        <span class="contador" id="contador">0 opções</span>
+      </div>
       <ul id="cardapio" class="cardapio"></ul>
     </section>
 
     <aside class="comanda-wrap" aria-labelledby="t-comanda">
       <form id="comanda" class="comanda" autocomplete="off">
-        <h2 id="t-comanda">Comanda</h2>
+        <div class="comanda-cabecalho">
+          <div>
+            <span>SUA COMANDA</span>
+            <h2 id="t-comanda">Meu pedido</h2>
+          </div>
+          <span class="pedido-badge" id="qtd-itens">0 itens</span>
+        </div>
 
         <ol id="itens" class="itens"></ol>
         <p id="vazio" class="vazio">Nenhum item ainda. Toque em um lanche do cardápio.</p>
@@ -52,7 +81,7 @@
     </aside>
   </main>
 
-  <section class="historico" aria-labelledby="t-hist">
+  <section id="historico" class="historico" aria-labelledby="t-hist">
     <h2 id="t-hist">Pedidos registrados</h2>
     <div id="pedidos"></div>
   </section>
