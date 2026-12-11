@@ -10,30 +10,50 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topo">
-    <nav class="nav" aria-label="Navegação principal">
-      <a class="marca" href="#" aria-label="Página inicial">
-        <span class="marca-simbolo">G</span>
-        <span>GOURMET<span>BURGERS</span></span>
-      </a>
-      <a class="nav-link" href="#historico">Meus pedidos</a>
-      <span class="status"><i></i> Aberto agora</span>
-    </nav>
-    <div class="hero">
-      <div>
-        <span class="eyebrow">Sabor artesanal • feito na hora</span>
-        <h1>Seu lanche,<br><em>do seu jeito.</em></h1>
-        <p>Escolha seu favorito, personalize cada detalhe e receba em casa ou retire no balcão.</p>
-      </div>
-      <div class="hero-badge" aria-hidden="true">
-        <span>100%</span>
-        <strong>ARTESANAL</strong>
-      </div>
-    </div>
-  </header>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Gourmet Burgers">
+      <span class="brand-mark">GB</span>
+      <span><strong>GOURMET</strong><small>BURGERS</small></span>
+    </a>
 
-  <main class="layout">
-    <section class="menu" aria-labelledby="t-cardapio">
+    <nav class="menu-lateral" aria-label="Menu lateral">
+      <span class="menu-label">MENU</span>
+      <a class="menu-item ativo" href="#cardapio">
+        <span class="menu-icon">⌂</span><span>Cardápio</span>
+      </a>
+      <a class="menu-item" href="#historico">
+        <span class="menu-icon">≡</span><span>Pedidos</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"><i></i></span>
+      <div><strong>Aberto agora</strong><small>Entrega rápida</small></div>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topo">
+      <div class="topo-info">
+        <span>Boa tarde</span>
+        <strong>O que vamos pedir hoje?</strong>
+      </div>
+      <div class="topo-acoes">
+        <span class="horario">Seg—Dom · 18h—23h</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">ESPECIAL DA CASA</span>
+        <h1>Artesanal.<br><em>Do seu jeito.</em></h1>
+        <p>Ingredientes selecionados, preparação na hora e entregas que chegam quentinhas.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>G</span></div>
+    </section>
+
+    <div class="layout">
+    <section id="cardapio" class="menu" aria-labelledby="t-cardapio">
       <div class="secao-titulo">
         <div>
           <span>MENU PRINCIPAL</span>
@@ -79,7 +99,7 @@
         <button id="finalizar" type="submit" class="btn-principal" disabled>Fechar pedido</button>
       </form>
     </aside>
-  </main>
+    </div>
 
   <section id="historico" class="historico" aria-labelledby="t-hist">
     <h2 id="t-hist">Pedidos registrados</h2>
@@ -101,6 +121,7 @@
       </div>
     </form>
   </dialog>
+  </main>
 
   <script src="app.js"></script>
 </body>
