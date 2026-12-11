@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanchonete — Faça seu pedido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Lanchonete</h1>
+    <p>Escolha o lanche, turbine com adicionais e feche a comanda.</p>
+  </header>
+
+  <main class="layout">
+    <section aria-labelledby="t-cardapio">
+      <h2 id="t-cardapio">Cardápio</h2>
+      <ul id="cardapio" class="cardapio"></ul>
+    </section>
+
+    <aside class="comanda-wrap" aria-labelledby="t-comanda">
+      <form id="comanda" class="comanda" autocomplete="off">
+        <h2 id="t-comanda">Comanda</h2>
+
+        <ol id="itens" class="itens"></ol>
+        <p id="vazio" class="vazio">Nenhum item ainda. Toque em um lanche do cardápio.</p>
+
+        <label for="cliente">Nome do cliente</label>
+        <input id="cliente" type="text" required>
+
+        <label for="pagamento">Forma de pagamento</label>
+        <select id="pagamento"></select>
+
+        <fieldset>
+          <legend>Como vai receber?</legend>
+          <div id="entregas" class="opcoes"></div>
+        </fieldset>
+
+        <div id="bloco-endereco" hidden>
+          <label for="endereco">Endereço de entrega</label>
+          <input id="endereco" type="text" placeholder="Rua, número, bairro">
+        </div>
+
+        <dl id="totais" class="totais"></dl>
+
+        <p id="mensagem" class="mensagem" role="alert" hidden></p>
+        <button id="finalizar" type="submit" class="btn-principal" disabled>Fechar pedido</button>
+      </form>
+    </aside>
+  </main>
+
+  <section class="historico" aria-labelledby="t-hist">
+    <h2 id="t-hist">Pedidos registrados</h2>
+    <div id="pedidos"></div>
+  </section>
+
+  <dialog id="dlg">
+    <form method="dialog" id="dlg-form">
+      <h3 id="dlg-titulo"></h3>
+      <p id="dlg-detalhe" class="detalhe"></p>
+      <fieldset>
+        <legend>Adicionais</legend>
+        <div id="dlg-adicionais"></div>
+      </fieldset>
+      <div class="dlg-rodape">
+        <strong id="dlg-preco"></strong>
+        <button value="cancelar" class="btn-sec">Cancelar</button>
+        <button id="dlg-ok" value="ok" class="btn-principal">Adicionar ao pedido</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
