@@ -10,20 +10,70 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topo">
-    <h1>Lanchonete</h1>
-    <p>Escolha o lanche, turbine com adicionais e feche a comanda.</p>
-  </header>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Gourmet Burgers">
+      <span class="brand-mark">GB</span>
+      <span><strong>GOURMET</strong><small>BURGERS</small></span>
+    </a>
 
-  <main class="layout">
-    <section aria-labelledby="t-cardapio">
-      <h2 id="t-cardapio">Cardápio</h2>
+    <nav class="menu-lateral" aria-label="Menu lateral">
+      <span class="menu-label">MENU</span>
+      <button class="menu-item ativo" type="button" data-view="cardapio-view">
+        <span class="menu-icon">⌂</span><span>Cardápio</span>
+      </button>
+      <button class="menu-item" type="button" data-view="pedidos-view">
+        <span class="menu-icon">≡</span><span>Pedidos</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"><i></i></span>
+      <div><strong>Aberto agora</strong><small>Entrega rápida</small></div>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topo">
+      <div class="topo-info">
+        <span>Boa tarde</span>
+        <strong>O que vamos pedir hoje?</strong>
+      </div>
+      <div class="topo-acoes">
+        <span class="horario">Seg—Dom · 18h—23h</span>
+      </div>
+    </header>
+
+    <section id="cardapio-view" class="view ativa">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">ESPECIAL DA CASA</span>
+        <h1>Artesanal.<br><em>Do seu jeito.</em></h1>
+        <p>Ingredientes selecionados, preparação na hora e entregas que chegam quentinhas.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>G</span></div>
+    </section>
+
+    <div class="layout">
+    <section id="cardapio" class="menu" aria-labelledby="t-cardapio">
+      <div class="secao-titulo">
+        <div>
+          <span>MENU PRINCIPAL</span>
+          <h2 id="t-cardapio">Escolha seu lanche</h2>
+        </div>
+        <span class="contador" id="contador">0 opções</span>
+      </div>
       <ul id="cardapio" class="cardapio"></ul>
     </section>
 
     <aside class="comanda-wrap" aria-labelledby="t-comanda">
       <form id="comanda" class="comanda" autocomplete="off">
-        <h2 id="t-comanda">Comanda</h2>
+        <div class="comanda-cabecalho">
+          <div>
+            <span>SUA COMANDA</span>
+            <h2 id="t-comanda">Meu pedido</h2>
+          </div>
+          <span class="pedido-badge" id="qtd-itens">0 itens</span>
+        </div>
 
         <ol id="itens" class="itens"></ol>
         <p id="vazio" class="vazio">Nenhum item ainda. Toque em um lanche do cardápio.</p>
@@ -50,12 +100,19 @@
         <button id="finalizar" type="submit" class="btn-principal" disabled>Fechar pedido</button>
       </form>
     </aside>
-  </main>
+    </div>
+    </section>
 
-  <section class="historico" aria-labelledby="t-hist">
-    <h2 id="t-hist">Pedidos registrados</h2>
-    <div id="pedidos"></div>
-  </section>
+    <section id="pedidos-view" class="view pedidos-pagina" aria-labelledby="t-hist">
+      <header class="pagina-cabecalho">
+        <div>
+          <span>HISTÓRICO</span>
+          <h1 id="t-hist">Meus pedidos</h1>
+        </div>
+        <button id="atualizar-pedidos" type="button" class="btn-atualizar">Atualizar</button>
+      </header>
+      <div id="pedidos" class="pedidos-grid"></div>
+    </section>
 
   <dialog id="dlg">
     <form method="dialog" id="dlg-form">
@@ -72,6 +129,7 @@
       </div>
     </form>
   </dialog>
+  </main>
 
   <script src="app.js"></script>
 </body>
